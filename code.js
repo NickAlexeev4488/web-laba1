@@ -4,6 +4,36 @@ let urls = ['./imgs/flower1', './imgs/flower2', './imgs/flower3', './imgs/flower
 let prices = [3450, 6500, 5480, 5300, 3250, 4100, 4300, 4200]
 
 let mainContainer = document.getElementById('main')
+let basket = document.getElementById('basket')
+let logo = document.querySelector('.logo')
+let cartContainer = document.querySelector('.cartContainer')
+let cartButton = document.querySelector('.cartButton')
+
+let basketClicked = false
+
+basket.addEventListener('click', () => {
+  if (!basketClicked){
+    cartContainer.classList.remove('hidden')
+    document.body.classList.add('noScroll')
+    basketClicked = true
+  }
+})
+
+logo.addEventListener('click', () => {
+  if (basketClicked){
+    cartContainer.classList.add('hidden')
+    document.body.classList.remove('noScroll')
+    basketClicked = false
+  }
+})
+
+cartButton.addEventListener('click', () => {
+  if (basketClicked){
+    cartContainer.classList.add('hidden')
+    document.body.classList.remove('noScroll')
+    basketClicked = false
+  }
+})
 
 for (let i = 0; i < titles.length; i++) {
   let card = document.createElement('div')
