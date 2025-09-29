@@ -3,11 +3,39 @@
   padding: 0;
 }
 
+.hidden{
+  opacity: 0;
+  z-index: -1;
+}
+
+.menuBar{
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  background-color: #E0DBD7;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+}
+
+.logo{
+  height: 50px;
+  width: 150px;
+  background: center no-repeat url('./imgs/logo.png');
+  background-size: contain;
+}
+
+.basket{
+  margin-right: 30px;
+  font-size: 30px;
+}
+
 #main{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 40px;
   background-color: #E0DBD7;
+  padding-top: 70px;
 }
 
 .cardDiv{
