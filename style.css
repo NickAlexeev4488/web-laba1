@@ -1,0 +1,44 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+
+#main{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  background-color: #E0DBD7;
+}
+
+.cardDiv{
+  padding: 10px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardImage{
+  max-width: 280px;
+}
+
+.cardTitle{
+  font-size: 250%;
+}
+
+.cardDesc{
+  font-size: 120%;
+}
+
+.cardPrice{
+  background-color: #803080;
+  color: #E0DBD7;
+  font-size: 150%;
+  width: 90%;
+  max-width: 250px;
+  text-align: center;
+  border-radius: 50px;
+  margin-top: 20px;
+  height: 40px;
+  padding-top: 10px;
+  cursor: pointer;
+}
