@@ -217,11 +217,11 @@
 
 .zakazForm{
   width: 70%;
-  height: 80vh;
+  height: 60vh;
   background-color: #E0DBD7;
   z-index: 101;
   position: fixed;
-  top: 10vh;
+  top: 20vh;
   left: 15%;
   border-radius: 10px;
   display: flex;
@@ -248,4 +248,27 @@
   border-radius: 40px;
   border: none;
   cursor: pointer;
+}
+
+@media (max-width: 450px) {
+  .cartContainerActive {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 70px;
+  }
+
+  .cartItemsContainer {
+    width: 90%;
+    height: 50vh;
+    margin-bottom: 20px;
+  }
+
+  .rightDiv {
+    width: 90%;
+    height: 35vh;
+  }
+  
+  .cartItem{
+    margin-bottom: 8px;
+  }
 }

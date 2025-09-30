@@ -19,6 +19,25 @@ let blackBox = document.querySelector('.blackBox')
 
 let basketClicked = false
 
+function loadFromLocalStorage() {
+  const savedAmounts = localStorage.getItem('flowerAmounts')
+  const savedTotal = localStorage.getItem('flowerTotalCount')
+  
+  if (savedAmounts) {
+    amounts = JSON.parse(savedAmounts)
+  }
+  if (savedTotal) {
+    totalCount = parseInt(savedTotal)
+  }
+}
+
+function saveToLocalStorage() {
+  localStorage.setItem('flowerAmounts', JSON.stringify(amounts))
+  localStorage.setItem('flowerTotalCount', totalCount.toString())
+}
+
+loadFromLocalStorage()
+
 function createCartItem(index) {
   const cartItem = document.createElement('div')
   cartItem.classList.add('cartItem')
@@ -59,6 +78,7 @@ function updateCartDisplay() {
           totalCount -= prices[i]
           quantityDisplay.textContent = amounts[i]
           updateTotalDisplay()
+          saveToLocalStorage()
         }
       })
       
@@ -67,6 +87,7 @@ function updateCartDisplay() {
         totalCount += prices[i]
         quantityDisplay.textContent = amounts[i]
         updateTotalDisplay()
+        saveToLocalStorage()
       })
       
       deleteBtn.addEventListener('click', () => {
@@ -74,6 +95,7 @@ function updateCartDisplay() {
         amounts[i] = 0
         cartItem.remove()
         updateTotalDisplay()
+        saveToLocalStorage()
         
         let cardButton = document.getElementById(`cardButton${i}`)
         if (cardButton) {
