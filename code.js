@@ -2,19 +2,123 @@ let titles = ['Cute', 'Крем-брюле', 'Птенчик', 'Мой цвет�
 let descs = ['Моно из нарциссов', 'Самый большой', 'Идеален по утрам', 'Эксклюзив', 'Милее милого', 'Букет для дома', 'Летнее утро', 'Идеальный осенний букет']
 let urls = ['./imgs/flower1', './imgs/flower2', './imgs/flower3', './imgs/flower4', './imgs/flower5', './imgs/flower6', './imgs/flower7', './imgs/flower8']
 let prices = [3450, 6500, 5480, 5300, 3250, 4100, 4300, 4200]
+let amounts = [0, 0, 0, 0, 0, 0, 0, 0]
+let totalCount = 0
 
 let mainContainer = document.getElementById('main')
 let basket = document.getElementById('basket')
 let logo = document.querySelector('.logo')
 let cartContainer = document.querySelector('.cartContainer')
 let cartButton = document.querySelector('.cartButton')
+let cartText = document.querySelector('.cartDefaultText')
+let cartItemsContainer = document.querySelector('.cartItemsContainer')
+let rightDiv = document.querySelector('.rightDiv')
 
 let basketClicked = false
+
+function createCartItem(index) {
+  const cartItem = document.createElement('div')
+  cartItem.classList.add('cartItem')
+  
+  cartItem.innerHTML = `
+    <div class="cartItemInfo">
+      <p class="cartItemTitle">${titles[index]}</p>
+      <p class="cartItemPrice">${prices[index]} руб.</p>
+    </div>
+    <div class="cartItemControls">
+      <button class="quantityBtn minusBtn">-</button>
+      <span class="quantityDisplay">${amounts[index]}</span>
+      <button class="quantityBtn plusBtn">+</button>
+      <button class="deleteBtn">Удалить</button>
+    </div>
+  `
+  
+  return cartItem
+}
+
+function updateCartDisplay() {
+  cartItemsContainer.innerHTML = ''
+
+  for (let i = 0; i < amounts.length; i++) {
+    if (amounts[i] > 0) {
+      const cartItem = createCartItem(i)
+      console.log(cartItem);
+      
+      cartItemsContainer.appendChild(cartItem)
+      
+      const minusBtn = cartItem.querySelector('.minusBtn')
+      const plusBtn = cartItem.querySelector('.plusBtn')
+      const deleteBtn = cartItem.querySelector('.deleteBtn')
+      const quantityDisplay = cartItem.querySelector('.quantityDisplay')
+      
+      minusBtn.addEventListener('click', () => {
+        if (amounts[i] > 1) {
+          amounts[i]--
+          totalCount -= prices[i]
+          quantityDisplay.textContent = amounts[i]
+          updateTotalDisplay()
+        }
+      })
+      
+      plusBtn.addEventListener('click', () => {
+        amounts[i]++
+        totalCount += prices[i]
+        quantityDisplay.textContent = amounts[i]
+        updateTotalDisplay()
+      })
+      
+      deleteBtn.addEventListener('click', () => {
+        totalCount -= prices[i] * amounts[i]
+        amounts[i] = 0
+        cartItem.remove()
+        updateTotalDisplay()
+        
+        const cardButton = document.getElementById(`cardButton${i}`)
+        if (cardButton) {
+          cardButton.innerHTML = `${prices[i]} руб.`
+        }
+
+        checkEmptyCart()
+      })
+    }
+  }
+  
+  if (totalCount === 0) {
+    cartText.classList.remove('hidden')
+    cartButton.classList.remove('hidden')
+    cartItemsContainer.classList.add('hidden')
+    rightDiv.classList.add('hidden')
+  } else {
+    cartText.classList.add('hidden')
+    cartButton.classList.add('hidden')
+    cartItemsContainer.classList.remove('hidden')
+    rightDiv.classList.remove('hidden')
+  }
+  
+  updateTotalDisplay()
+}
+
+function updateTotalDisplay() {
+  const totalElement = document.querySelector('.cartTotal')
+  totalElement.textContent = `Итого: ${totalCount} руб.`
+}
+
+function checkEmptyCart() {
+  console.log(totalCount);
+  
+  if (totalCount === 0) {
+    cartText.classList.remove('hidden')
+    cartButton.classList.remove('hidden')
+    cartItemsContainer.classList.add('hidden')
+    rightDiv.classList.add('hidden')
+  }
+}
 
 basket.addEventListener('click', () => {
   if (!basketClicked){
     cartContainer.classList.remove('hidden')
     document.body.classList.add('noScroll')
+    updateCartDisplay()
     basketClicked = true
   }
 })
@@ -43,7 +147,19 @@ for (let i = 0; i < titles.length; i++) {
   <img src="${urls[i]}.png" class="cardImage">
   <p class="cardTitle">${titles[i]}</p>
   <p class="cardDesc">${descs[i]}</p>
-  <p class="cardPrice">${prices[i]} руб.</p>
+  <p id="cardButton${i}" class="cardPrice">${prices[i]} руб.</p>
   `
   mainContainer.append(card)
+
+  let cardButton = document.getElementById(`cardButton${i}`)
+
+  let buttonClicked = false
+  
+  cardButton.addEventListener('click', () => {
+    if (buttonClicked === false) {
+      amounts[i] += 1
+      cardButton.innerHTML = `Товар в корзине`
+      totalCount += prices[i]
+    }
+  })
 }
