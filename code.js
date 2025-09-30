@@ -42,7 +42,6 @@ function updateCartDisplay() {
   for (let i = 0; i < amounts.length; i++) {
     if (amounts[i] > 0) {
       const cartItem = createCartItem(i)
-      console.log(cartItem);
       
       cartItemsContainer.appendChild(cartItem)
       
@@ -84,11 +83,15 @@ function updateCartDisplay() {
   }
   
   if (totalCount === 0) {
+    cartContainer.classList.add('cartContainerDefault')
+    cartContainer.classList.remove('cartContainerActive')
     cartText.classList.remove('hidden')
     cartButton.classList.remove('hidden')
     cartItemsContainer.classList.add('hidden')
     rightDiv.classList.add('hidden')
   } else {
+    cartContainer.classList.remove('cartContainerDefault')
+    cartContainer.classList.add('cartContainerActive')
     cartText.classList.add('hidden')
     cartButton.classList.add('hidden')
     cartItemsContainer.classList.remove('hidden')
@@ -103,10 +106,10 @@ function updateTotalDisplay() {
   totalElement.textContent = `Итого: ${totalCount} руб.`
 }
 
-function checkEmptyCart() {
-  console.log(totalCount);
-  
+function checkEmptyCart() {  
   if (totalCount === 0) {
+    cartContainer.classList.add('cartContainerDefault')
+    cartContainer.classList.remove('cartContainerActive')
     cartText.classList.remove('hidden')
     cartButton.classList.remove('hidden')
     cartItemsContainer.classList.add('hidden')
