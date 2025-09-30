@@ -13,6 +13,9 @@ let cartButton = document.querySelector('.cartButton')
 let cartText = document.querySelector('.cartDefaultText')
 let cartItemsContainer = document.querySelector('.cartItemsContainer')
 let rightDiv = document.querySelector('.rightDiv')
+let zakazButton = document.querySelector('.zakazButton')
+let zakazForm = document.querySelector('.zakazForm')
+let blackBox = document.querySelector('.blackBox')
 
 let basketClicked = false
 
@@ -72,7 +75,7 @@ function updateCartDisplay() {
         cartItem.remove()
         updateTotalDisplay()
         
-        const cardButton = document.getElementById(`cardButton${i}`)
+        let cardButton = document.getElementById(`cardButton${i}`)
         if (cardButton) {
           cardButton.innerHTML = `${prices[i]} руб.`
         }
@@ -121,6 +124,9 @@ basket.addEventListener('click', () => {
   if (!basketClicked){
     cartContainer.classList.remove('hidden')
     document.body.classList.add('noScroll')
+    if (cartText.innerHTML === 'Заказ успешно создан!') {
+      cartText.innerHTML = 'Вы ничего не выбрали'
+    }
     updateCartDisplay()
     basketClicked = true
   }
@@ -140,6 +146,32 @@ cartButton.addEventListener('click', () => {
     document.body.classList.remove('noScroll')
     basketClicked = false
   }
+})
+
+zakazButton.addEventListener('click', () => {
+  zakazForm.classList.remove('hidden')
+  blackBox.classList.remove('hidden')
+})
+
+blackBox.addEventListener('click', () => {
+  zakazForm.classList.add('hidden')
+  blackBox.classList.add('hidden')
+})
+
+zakazForm.addEventListener('submit', function(event) {
+  event.preventDefault()
+  for (let i = 0; i < amounts.length; i++) {
+    let cardButton = document.getElementById(`cardButton${i}`)
+    if (cardButton) {
+      cardButton.innerHTML = `${prices[i]} руб.`
+    }
+  }  
+  amounts = [0, 0, 0, 0, 0, 0, 0, 0]
+  totalCount = 0
+  zakazForm.classList.add('hidden')
+  blackBox.classList.add('hidden')
+  checkEmptyCart()
+  cartText.innerHTML = 'Заказ успешно создан!'
 })
 
 for (let i = 0; i < titles.length; i++) {

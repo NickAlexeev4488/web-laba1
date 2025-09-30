@@ -5,12 +5,21 @@
 
 .hidden{
   opacity: 0;
-  z-index: -1;
+  z-index: -1 !important;
   width: 0 !important;
   height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   display: none;
+}
+
+.blackBox{
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  background-color: #000;
+  opacity: 0.6;
+  z-index: 100;
 }
 
 .noScroll{
@@ -177,7 +186,8 @@
 .quantityBtn{
   width: 30px;
   height: 30px;
-  border: 1px solid #803080;
+  border: 2px solid #803080;
+  background-color: #E0DBD7;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -193,5 +203,49 @@
   border: none;
   padding: 5px 10px;
   border-radius: 4px;
+  cursor: pointer;
+}
+
+.zakazButton{
+  font-size: 30px;
+  background-color: #803080;
+  color: #E0DBD7;
+  padding: 10px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.zakazForm{
+  width: 70%;
+  height: 80vh;
+  background-color: #E0DBD7;
+  z-index: 101;
+  position: fixed;
+  top: 10vh;
+  left: 15%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.formInput{
+  height: 40px;
+  font-size: 30px;
+  width: 80%;
+  padding: 0 10px;
+  border: solid 2px #803080;
+}
+
+.formButton{
+  height: 40px;
+  width: 80%;
+  text-align: center;
+  font-size: 30px;
+  background-color: #803080;
+  color: #E0DBD7;
+  border-radius: 40px;
+  border: none;
   cursor: pointer;
 }
